@@ -29,3 +29,11 @@ The above rule is the hard part.
 Also, `(A'->Y,Z) = ((A->B,X)->Y,Z) = (A->B, X-> Y, Z)`. (Is this a separate rule, or does it follow from the others?)
 
 ---------------------
+
+### Note on merges
+
+Two ways to represent them: a merge of `A` and `C` with base `B` can be represented in two ways: `(A->B,C) ~ (C->B, A)`. This is not an equality, leads to different-looking diffs.
+
+### Questions:
+
+1. Is `(A->B, C->D, X) = (C->D, A->B, X)`? My feeling from reading about Pijul is that this is not always true.
