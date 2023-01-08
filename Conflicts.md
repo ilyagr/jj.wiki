@@ -1,7 +1,7 @@
 **TODO:** Add a note about how this is likely a portion of Pijul's "patch theory".
 
 Let us use the notation `A'=(A->B,X)` to say that `A'` is the result of rebasing a revision `A` with parent `B` on top of `X`.
-We'll also use the notation `(C->D,A->B,X) = (C->D, A')`.
+We'll also use the notation `(C->D,A->B,X) = (C->D,(A->B,X))` for `(C->D, A')`.
 
 **Claim.** Every conflict (defined as the result of any sequence of rebases of above objects) can be represented this way, as a sequence `(A_1->B_1, ..., A_n -> B_n, X)` for some un-conflicted revisions `A_i`, `B_i`, `X`.
 
