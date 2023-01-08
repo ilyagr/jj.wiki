@@ -10,11 +10,12 @@ In `jj`'s terms, this corresponds to a conflict where the `A_i`s and `X` are "ad
 
 Before proving that, let's develop some rules of algebra that should hold for all conflicts.
 
-1. `(A->B,B)=A`.
+1. a. `(A->B,B)=A`, `(B->B,A)=A`.
 
 2. `(A->C,X) = (A->B, B->C,X)`. Here, `X` plays no role, this can be easier to think of as a rule about arrows (a.k.a. diffs): `(A->C)=(A->B, B->C)`.
 
 3. `(A->B, (B->A, X)) = X`. The arrow rule here would be: `(A->B, B->A) = (trivial diff)`. (follows from above. What about the other way?)
+
 
 4. `(X->(A->B,X),Q) = (B->A, Q)`. Here, `Q` plays no role, and the arrow rule is again simpler: `(X->(A->B,X)) = B->A`. (TODO: Make this look clear. Does this follow from others?)
 
