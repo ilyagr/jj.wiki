@@ -32,8 +32,7 @@ From the above, we get a tricky rule:
 ```
 (Y->A', Z)=(Y->(A->B,X),Z) =rule2= (Y->X, X->(A->B,X),Z) =rule4= (Y->X, B->A, Z)
 
-```
-(Y->A', Z) = (Y->(A->B,X),Z) =rule3= (Y->X, X-> (A->B,X), Z) =rule4= (Y->X, B->A, Z)
+Older version: (Y->A', Z) = (Y->(A->B,X),Z) =rule3= (Y->X, X-> (A->B,X), Z) =rule4= (Y->X, B->A, Z)
 ```
 
 **Proof of Claim:** TODO. 
