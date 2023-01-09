@@ -19,6 +19,10 @@ Before proving that, let's develop some rules of algebra that should hold for al
 
 4. `(X->(A->B,X),Q) = (B->A, Q)`. Here, `Q` plays no role, and the arrow rule is again simpler: `(X->(A->B,X)) = B->A`. (TODO: Make this look clear. Does this follow from others?)
 
+"Proof" of 4: `(X->(A->B,X),Q) =rule2,1b= (B->A,A->B,X->(A->B,X),Q)=why??rule5?=(B->A,(A->B,X)->(A->B,X),Q)=rule1b=(B->A,Q)`
+
+5. `(A'->Y,Z) = ((A->B,X)->Y,Z) = (A->B, X-> Y, Z)`. (Is this a separate rule, or does it follow from the others?)
+
 
 
 **Aside:** In fact, all these rules can be thought of as rules about arrows and often look simpler this way. A revision `A` can be thought of as an arrow `A->0` where `0` is the empty revision.
@@ -26,13 +30,15 @@ Before proving that, let's develop some rules of algebra that should hold for al
 From the above, we get a tricky rule:
 
 ```
+(Y->A', Z)=(Y->(A->B,X),Z) =rule2= (Y->X, X->(A->B,X),Z) =rule4= (Y->X, B->A, Z)
+
+```
 (Y->A', Z) = (Y->(A->B,X),Z) =rule3= (Y->X, X-> (A->B,X), Z) =rule4= (Y->X, B->A, Z)
 ```
 
 **Proof of Claim:** TODO. 
 
-The above rule is the hard part.
-Also, `(A'->Y,Z) = ((A->B,X)->Y,Z) = (A->B, X-> Y, Z)`. (Is this a separate rule, or does it follow from the others?)
+The above rule + "rule 5" + definition
 
 ---------------------
 
