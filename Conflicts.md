@@ -58,7 +58,9 @@ This claim follows immediately from the algebra in statement #2 above (which we 
 
 While the "Claim" above talks about rebases, it also covers merge conflicts. This is because a conflict arising from a merge can always be thought of as a result of a rebase.
 
-A merge of `A` and `C` with base `B` can be represented in two ways as rebases: either `(A->B,C)` or `(C->B, A)`. These are distinct in our algebra (they lead to different-looking diffs), though perhaps there's something to be gained from an equivalence relation `(A->B,C)~ (C->B, A)`
+A merge of `A` and `C` with base `B` can be represented in two different ways as a rebase: either `(A->B,C)` or `(C->B, A)`. These are distinct in our algebra (they lead to different-looking diffs).
+
+**Note:** If we consider `(A->B,C)` as equivalent to `(C->B, A)` and include the commutativity axiom (see below), then I'm pretty sure any reordering of the "adds" and "removes" will lead to an equivalent conflict. This exactly matches how `jj` treats conflicts today. So, this document is only interesting if there's a benefit to not considering these equivalent.
 
 ### Statement #2
 
