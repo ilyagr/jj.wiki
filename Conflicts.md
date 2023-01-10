@@ -34,11 +34,13 @@ Conflicts can be rebased on top of other conflicts. We'll use the notation `(C->
 
 ## How is this useful?
 
-To a large degree, this justifies things `jj` already does :).
+This whole section is TODO. Thoughts?
+
+### To a large degree, this justifies things `jj` already does :).
 
 ### Diffs for conflict resolutions
 
-If `Y` is the resolution of a conflict `A'`
+See example at the end of the doc.
 
 ### Know which side to show as a diff for any conflict
 
@@ -186,9 +188,7 @@ useful.
 
 #### Better rebase for A'
 
-TODO: Improve this by adding more stuff in between of `A'` and `B`.
-
-This would be nicer to see if one wanted to apply the changes of `A` on top of `B`.
+The following could be nicer to see if one wanted to apply the changes of `A` on top of `B`.
 
 ```
 <<<<<<<
@@ -213,6 +213,10 @@ to design a system for `qq` to preserve some aspect of this order that are
 useful.
 >>>>>>>
 ```
+
+In this example, this may or may not seem like an improvement.
+
+TODO: Try to improve this example. For instance, try adding more stuff in between of `A'` and `B`.
 
 ### Resolution
 
