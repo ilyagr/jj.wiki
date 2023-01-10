@@ -26,9 +26,9 @@ Conflicts can be rebased on top of other conflicts. We'll use the notation `(C->
 
     b. Rebases are associative in the sense that `(A'->Y, Z) = ((A->B, X)->Y, Z) = (A->B, X->Y, Z)`.
 
-    c. Most interestingly, `(Y->A', Z) = (Y->(A->B,X),Z) = (Y->Z, B->A, Z)`. (?? What happened to X ??)
+    c. Most interestingly, `(Y->A', Z) = (Y->(A->B,X),Z) = (Y->X, B->A, Z)`.
 
-**Aside:** These rules can be thought of as rules about arrows (diffs) rather than revision and sometimes look simpler this way. A revision `A` can be thought of as an arrow `A->0` where `0` is the empty revision. In this language, 1b for example would look like `((A->B, X)->Y) = (A->B, X->Y)`. For concreteness and not to waste time on formalities, I don't do that.
+**Aside:** These rules can be thought of as rules about arrows (diffs) rather than revision and sometimes look simpler this way. A revision `A` can be thought of as an arrow `A->0` where `0` is the empty revision or as an arrow `0->A` (whichever is more useful in context). In this language, 1b for example would look like `((A->B, X)->Y) = (A->B, X->Y)`. For concreteness and not to waste time on formalities, I don't do that.
 
 **TODO:** Add a note about how this is likely a portion of Pijul's "patch theory".
 
@@ -48,15 +48,15 @@ If `Y` is the resolution of a conflict `A'`
 
 ### Statement #1
 
-A way to state statement #1 more or less precisely is as follows:
+A way to state statement #1 more precisely is as follows:
 
-**Claim.** Every conflict (defined as the result of any sequence of rebases of above objects) can be represented this way, as a sequence `(A_1->B_1, ..., A_n -> B_n, X)` for some un-conflicted revisions `A_i`, `B_i`, `X`.
+**Claim.** Every conflict (defined as the result of any sequence of rebases of above objects) can be represented this way, as a sequence `(A_1->B_1, ..., A_n -> B_n, X)` for some revisions **without conflicts** `A_i`, `B_i`, `X`.
 
 This claim follows immediately from the algebra in statement #2 above (which we discuss in more detail below). (TODO: If needed, explain the "follows immediately")
 
 #### Merges
 
-An important point here is that this covers merge conflicts as well. A conflict arising from a merge can always be thought of as a result of a rebase.
+While the "Claim" above talks about rebases, it also covers merge conflicts. This is because a conflict arising from a merge can always be thought of as a result of a rebase.
 
 A merge of `A` and `C` with base `B` can be represented in two ways as rebases: either `(A->B,C)` or `(C->B, A)`. These are distinct in our algebra (they lead to different-looking diffs), though perhaps there's something to be gained from an equivalence relation `(A->B,C)~ (C->B, A)`
 
@@ -72,13 +72,17 @@ TODO: Explain why they should hold in terms of rebases. Most of them have to do 
 
 **Axiom B.** `(B->B,A)=A`
 
-**Axiom C.** `(A->C,X) = (A->B, B->C,X)`. Here, `X` plays no role, this can be easier to think of as a rule about arrows (a.k.a. diffs): `(A->C)=(A->B, B->C)`.
+**Axiom C.** `(A->C,X) = (A->B, B->C,X)`. This can be thought of as a rule about composition of arrows: `(A->C) = (A->B, B->C)`.
 
-**Axiom D.** `((A->B,X)->X,Y) = (A->B, Y)`. (Is there a better verison of this?)
+**Axiom D.** `((A->B,X)->X,Y) = (A->B, Y)`. When stated as a rule about arrows, this looks very similar to axiom B: `(A->B,X)->X = A->B`.
 
 It is quite likely that there is a more elegant equivalent set of axioms, but this should do.
 
-I very much doubt that this is commutative. In other words, I think there are cases where we should consider `(A->B, C->D, X)` to be different from `(C->D, A->B, X)`, but I haven't quite made up my mind. Whether this is true or not, Pijul's theory should explain it since it cares very much about "commuting patches".
+### Commutativity
+
+Commutativity is not necessary, but `jj` assumes it. Without it, reordering commits will result in a conflict at the end.
+
+**Obsolete paragraph** I very much doubt that this is commutative. In other words, I think there are cases where we should consider `(A->B, C->D, X)` to be different from `(C->D, A->B, X)`, but I haven't quite made up my mind. Whether this is true or not, Pijul's theory should explain it since it cares very much about "commuting patches".
 
 #### Propositions
 
