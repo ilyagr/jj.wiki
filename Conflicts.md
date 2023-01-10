@@ -31,7 +31,7 @@ Conflicts can be rebased on top of other conflicts. We'll use the notation `(C->
     c. Most interestingly, `(Y->A', Z) = (Y->(A->B,X),Z) = (Y->X, B->A, Z)`.
 
 **Aside:** These rules can be thought of as rules about arrows (diffs) rather than revision. Sometimes they look simpler that way.
-For example, in this language, 1b for example would look like `((A->B, X)->Y) = (A->B, X->Y)`. 
+For example, in this language, 2b for example would look like `((A->B, X)->Y) = (A->B, X->Y)`. 
 A revision `A` can be thought of as an arrow `A->0` where `0` is the empty revision or as an arrow `0->A` (whichever is more useful in context). 
 For concreteness and not to waste time on formalities, I don't do that much.
 
@@ -95,7 +95,7 @@ Commutativity is not necessary, but `jj` assumes it. Without it, reordering comm
 
 #### Propositions
 
-**Statement 1b.** Rebases are associative in the sense that `((A->B, X))->Y, Z) = (A->B, X->Y, Z)`.
+**Statement 2b.** Rebases are associative in the sense that `((A->B, X))->Y, Z) = (A->B, X->Y, Z)`.
 
 **Proof:** I put the axiom used between equality signs.
 
@@ -105,22 +105,22 @@ Commutativity is not necessary, but `jj` assumes it. Without it, reordering comm
 
 **Proposition E.** `(A->B, B->A, X) = X`.
 
-**Proof:** `(A->B, B->A, X) =1b= ((A->B,B)->A,X) =A= (A->A,X) =B= X`.
+**Proof:** `(A->B, B->A, X) =2b= ((A->B,B)->A,X) =A= (A->A,X) =B= X`.
 
-**Proposition F.** `(X->(A->B,X),Z) = (B->A, Z)`. This is a special case of Statement 1c which we'll use to prove the whole thing.
+**Proposition F.** `(X->(A->B,X),Z) = (B->A, Z)`. This is a special case of Statement 2c which we'll use to prove the whole thing.
 
 **Proof:** 
 ```
-(X->(A->B,X),Z) =E= (B->A,A->B,X->(A->B,X),Z) =1b= (B->A,(A->B,X)->(A->B,X),Z) =B= (B->A,Z)
+(X->(A->B,X),Z) =E= (B->A,A->B,X->(A->B,X),Z) =2b= (B->A,(A->B,X)->(A->B,X),Z) =B= (B->A,Z)
 ```
 
 Now, we finally get to the most interesting statement:
 
-**Statement 1C.** `(Y->(A->B,X),Z) = (Y->X, B->A, Z)`.
+**Statement 2c.** `(Y->(A->B,X),Z) = (Y->X, B->A, Z)`.
 
 ```
-(Y->(A->B,X), Z) =1b= (((Y->(A->B))->X), Z) =E= (((Y->X, X->Y, Y->(A->B), X), Z) =1b_and_C=
-    =(((Y->X, (X->(A->B),X)), Z) =F_and_1b= (Y->X, B->A, Z)
+(Y->(A->B,X), Z) =2b= (((Y->(A->B))->X), Z) =E= (((Y->X, X->Y, Y->(A->B), X), Z) =2b_and_C=
+    =(((Y->X, (X->(A->B),X)), Z) =F_and_2b= (Y->X, B->A, Z)
 ```
 
 
