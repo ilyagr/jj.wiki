@@ -1,54 +1,98 @@
+
+Let us use the notation `A'=(A->B,X)` to say that `A'` is the result of rebasing a revision `A` with parent `B` on top of `X`. This represents the idea that we are replaying the diff of `A` and `B` on top of `X`.
+
+We'll also use the notation `(C->D,A->B,X)` for `(C->D,(A->B,X)) = (C->D, A')`.
+
+## Summary
+
+1. Every conflict that can occur can be represented this way.
+
+   In `jj`'s notation, the conflict `(C->D,A->B,X)` would have "adds" `C,A,X` and "removes" `D,B`. However, our notation keeps track of and preserves additional useful information.
+
+2. There is a useful algebra of rebasing such conflicts. Two of the following are propositions that follow from some axioms (discussed below):
+
+    a. By definition, `(C->D, A') = (C->D,(A->B,X)) = (C->D,A->B,X)`.
+
+    b. Rebases are associative in the sense that `(A'->Y, Z) = ((A->B, X))->Y, Z) = (A->B, X->Y, Z)`.
+
+    c. Most interestingly, `(Y->A', Z) = (Y->(A->B,X),Z) = (Y->Z, B->A, Z)`.
+
+**Aside:** These rules can be thought of as rules about arrows (diffs) rather than revision and sometimes look simpler this way. A revision `A` can be thought of as an arrow `A->0` where `0` is the empty revision. In this language, 1b for example would look like `((A->B, X)->Y) = (A->B, X->Y)`. For concreteness and not to waste time on formalities, I don't do that.
+
 **TODO:** Add a note about how this is likely a portion of Pijul's "patch theory".
 
-Let us use the notation `A'=(A->B,X)` to say that `A'` is the result of rebasing a revision `A` with parent `B` on top of `X`.
-We'll also use the notation `(C->D,A->B,X)` for `(C->D,(A->B,X)) = (C->D, A')`.
+## How is this useful?
+
+(TODO)
+
+- Diffs for conflict resolutions
+
+- Know which side to show as a diff for any conflict
+
+- Don't show irrelevant diffs in a merge tool
+
+## Making the above precise
+
+### Statement #1
+
+A way to state statement #1 more or less precisely is as follows:
 
 **Claim.** Every conflict (defined as the result of any sequence of rebases of above objects) can be represented this way, as a sequence `(A_1->B_1, ..., A_n -> B_n, X)` for some un-conflicted revisions `A_i`, `B_i`, `X`.
 
-This can be thought of as a bunch of diffs on top of `X`.
-In `jj`'s terms, this corresponds to a conflict where the `A_i`s and `X` are "adds" and the `B_i`s are "removes".
+This claim follows immediately from the algebra in statement #2 above (which we discuss in more detail below). (TODO: If needed, explain the "follows immediately")
 
-Before proving that, let's develop some rules of algebra that should hold for all conflicts.
+#### Merges
 
-1. a. `(A->B,B)=A`, b. `(B->B,A)=A`.
+An important point here is that this covers merge conflicts as well. A conflict arising from a merge can always be thought of as a result of a rebase.
 
-2. `(A->C,X) = (A->B, B->C,X)`. Here, `X` plays no role, this can be easier to think of as a rule about arrows (a.k.a. diffs): `(A->C)=(A->B, B->C)`.
+A merge of `A` and `C` with base `B` can be represented in two ways as rebases: either `(A->B,C)` or `(C->B, A)`. These are distinct in our algebra (they lead to different-looking diffs), though perhaps there's something to be gained from an equivalence relation `(A->B,C)~ (C->B, A)`
 
-3. "Inverses" `(A->B, (B->A, X)) = X`. The arrow rule here would be: `(A->B, B->A) = (trivial diff)`. (follows from above. What about the other way?)
+### Statement #2
 
+Let's state some axioms that should be true for rebases, and then derive statements 2a and 2b from them.
 
-4. `(X->(A->B,X),Q) = (B->A, Q)`. Here, `Q` plays no role, and the arrow rule is again simpler: `(X->(A->B,X)) = B->A`. (TODO: Make this look clear. Does this follow from others?)
+#### Axioms
 
-"Proof" of 4: `(X->(A->B,X),Q) =rule2,1b= (B->A,A->B,X->(A->B,X),Q)=why??rule5?=(B->A,(A->B,X)->(A->B,X),Q)=rule1b=(B->A,Q)`
+TODO: Explain why they should hold in terms of rebases. Most of them have to do with the fact that we expect rebasing `A` from `B` to `C`, and then rebasing the result from `C` to `D` to be equivalent to rebasing directly from `B` to `D`.
 
-5. "Associativity" (Should this be 1c? Is this a separate rule, or does it follow from the others? Does it even make sense?)
+A. `(A->B,B)=A`
+
+B. `(B->B,A)=A`
+
+C. `(A->C,X) = (A->B, B->C,X)`. Here, `X` plays no role, this can be easier to think of as a rule about arrows (a.k.a. diffs): `(A->C)=(A->B, B->C)`.
+
+D. (Not sure if this is necessary) `((A->B,X)->X,Y) = (A->B, Y)`.
+
+It is quite likely that there is a more elegant equivalent set of axioms, but this should do.
+
+I very much doubt that this is commutative. In other words, I think there are cases where we should consider `(A->B, C->D, X)` to be different from `(C->D, A->B, X)`, but I haven't quite made up my mind. Whether this is true or not, Pijul's theory should explain it since it cares very much about "commuting patches".
+
+#### Propositions
+
+**Statement 1b.** Rebases are associative in the sense that `((A->B, X))->Y, Z) = (A->B, X->Y, Z)`.
+
+**Proof:** I put the axiom used between equality signs.
 
 ```
-(A'->Y,Z) = ((A->B,X)->Y,Z) = (A->B, X-> Y, Z)
+((A->B, X))->Y, Z) =C= ((A->B, X))->X, X->Y, Z) =D= (A->B, X->Y, Z).
 ```
 
+**Proposition E.** `(A->B, B->A, X) = X`.
 
+**Proof:** `(A->B, B->A, X) =1b= ((A->B,B)->A,X) =A= (A->A,X) =B= X`.
 
-**Aside:** In fact, all these rules can be thought of as rules about arrows and often look simpler this way. A revision `A` can be thought of as an arrow `A->0` where `0` is the empty revision.
+**Proposition F.** `(X->(A->B,X),Z) = (B->A, Z)`. This is a special case of Statement 1c which we'll use to prove the whole thing.
 
-From the above, we get a tricky rule:
+**Proof:** 
+```
+(X->(A->B,X),Z) =E= (B->A,A->B,X->(A->B,X),Z) =1b= (B->A,(A->B,X)->(A->B,X),Z) =B= (B->A,Z)
+```
+
+Now, we finally get to the most interesting statement:
+
+**Statement 1C.** `(Y->(A->B,X),Z) = (Y->X, B->A, Z)`.
 
 ```
-(Y->A', Z)=(Y->(A->B,X),Z) =rule2= (Y->X, X->(A->B,X),Z) =rule4= (Y->X, B->A, Z)
-
-Older version: (Y->A', Z) = (Y->(A->B,X),Z) =rule3= (Y->X, X-> (A->B,X), Z) =rule4= (Y->X, B->A, Z)
+(Y->(A->B,X), Z) =1b= (((Y->(A->B))->X), Z) =E= (((Y->X, X->Y, Y->(A->B), X), Z) =1b_and_C=
+    =(((Y->X, (X->(A->B),X)), Z) =F_and_1b= (Y->X, B->A, Z)
 ```
-
-**Proof of Claim:** TODO. 
-
-The above rule + "rule 5" + definition
-
----------------------
-
-### Note on merges
-
-Two ways to represent them: a merge of `A` and `C` with base `B` can be represented in two ways: `(A->B,C) ~ (C->B, A)`. This is not an equality, leads to different-looking diffs.
-
-### Questions:
-
-1. Is `(A->B, C->D, X) = (C->D, A->B, X)`? My feeling from reading about Pijul is that this is not always true.
