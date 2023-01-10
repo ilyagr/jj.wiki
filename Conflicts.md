@@ -68,13 +68,13 @@ Let's state some axioms that should be true for rebases, and then derive stateme
 
 TODO: Explain why they should hold in terms of rebases. Most of them have to do with the fact that we expect rebasing `A` from `B` to `C`, and then rebasing the result from `C` to `D` to be equivalent to rebasing directly from `B` to `D`.
 
-A. `(A->B,B)=A`
+**Axiom A.** `(A->B,B)=A`
 
-B. `(B->B,A)=A`
+**Axiom B.** `(B->B,A)=A`
 
-C. `(A->C,X) = (A->B, B->C,X)`. Here, `X` plays no role, this can be easier to think of as a rule about arrows (a.k.a. diffs): `(A->C)=(A->B, B->C)`.
+**Axiom C.** `(A->C,X) = (A->B, B->C,X)`. Here, `X` plays no role, this can be easier to think of as a rule about arrows (a.k.a. diffs): `(A->C)=(A->B, B->C)`.
 
-D. (Not sure if this is necessary) `((A->B,X)->X,Y) = (A->B, Y)`.
+**Axiom D.** `((A->B,X)->X,Y) = (A->B, Y)`. (Is there a better verison of this?)
 
 It is quite likely that there is a more elegant equivalent set of axioms, but this should do.
 
@@ -158,7 +158,11 @@ index 50af10eb81...09ec75bc9c 100644
 
 ## Both rebases
 
+good for B'
+
 ```
+## Background
+
 <<<<<<<
 %%%%%%%
 -Currently, `jj` models a conflict as a number of "adds" and a number of
@@ -168,6 +172,39 @@ index 50af10eb81...09ec75bc9c 100644
 Currently, `jj` does some things.
 Each "add" or "remove" is a version of the file.
 It doesn't try very
+>>>>>>>
+hard to preserve the order of "adds" and "removes". This document is an attempt
+to design a system for `qq` to preserve some aspect of this order that are
+useful.
+```
+
+#### Better rebase for A'
+
+TODO: Improve this by adding more stuff in between of `A'` and `B`.
+
+This would be nicer to see if one wanted to apply the changes of `A` on top of `B`.
+
+```
+<<<<<<<
+%%%%%%%
+ ## Background
+
+-Currently, `jj` models a conflict as a number of "adds" and a number of
+-"removes". Each "add" or "remove" is a version of the file. It doesn't try very
++Currently, `jj` does some things.
++Each "add" or "remove" is a version of the file.
++It doesn't try very
+ hard to preserve the order of "adds" and "removes". This document is an attempt
+ to design a system for `jj` to preserve some aspect of this order that are
+ useful.
++++++++
+## Background
+
+Currently, `qq` models a conflict as a number of "adds" and a number of
+"removes". Each "add" or "remove" is a version of the file. It doesn't try very
+hard to preserve the order of "adds" and "removes". This document is an attempt
+to design a system for `qq` to preserve some aspect of this order that are
+useful.
 >>>>>>>
 ```
 
