@@ -1,4 +1,4 @@
-This is an outline of an idea of how `jj` could preserve some additional useful information about conflicts. It follows up on [a discussion on Discord](https://discord.com/channels/968932220549103686/969291218347524238/1061558563211853825). Eventually, most of this document might find a better home.
+This is an outline of an idea of how `jj` could preserve some additional useful information about conflicts. It follows up on [a discussion on Discord](https://discord.com/channels/968932220549103686/969291218347524238/1061558563211853825). Eventually, most of this document might find a better home and this discussion might be left with an unfinished draft of it.
 
 Another discussion on a similar topic is #5.
 
@@ -24,7 +24,7 @@ Conflicts can be rebased on top of other conflicts. We'll use the notation `(C->
 
     b. Rebases are associative in the sense that `(A'->Y, Z) = ((A->B, X))->Y, Z) = (A->B, X->Y, Z)`.
 
-    c. Most interestingly, `(Y->A', Z) = (Y->(A->B,X),Z) = (Y->Z, B->A, Z)`.
+    c. Most interestingly, `(Y->A', Z) = (Y->(A->B,X),Z) = (Y->Z, B->A, Z)`. (?? What happened to X ??)
 
 **Aside:** These rules can be thought of as rules about arrows (diffs) rather than revision and sometimes look simpler this way. A revision `A` can be thought of as an arrow `A->0` where `0` is the empty revision. In this language, 1b for example would look like `((A->B, X)->Y) = (A->B, X->Y)`. For concreteness and not to waste time on formalities, I don't do that.
 
@@ -32,13 +32,15 @@ Conflicts can be rebased on top of other conflicts. We'll use the notation `(C->
 
 ## How is this useful?
 
-(TODO)
+To a large degree, this justifies things `jj` already does :).
 
-- Diffs for conflict resolutions
+### Diffs for conflict resolutions
 
-- Know which side to show as a diff for any conflict
+If `Y` is the resolution of a conflict `A'`
 
-- Don't show irrelevant diffs in a merge tool
+### Know which side to show as a diff for any conflict
+
+### Don't show irrelevant diffs in a merge tool
 
 ## Making the above precise
 
