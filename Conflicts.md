@@ -22,7 +22,7 @@ Conflicts can be rebased on top of other conflicts. We'll use the notation `(C->
 
     a. By definition, `(C->D, A') = (C->D,(A->B,X)) = (C->D,A->B,X)`.
 
-    b. Rebases are associative in the sense that `(A'->Y, Z) = ((A->B, X))->Y, Z) = (A->B, X->Y, Z)`.
+    b. Rebases are associative in the sense that `(A'->Y, Z) = ((A->B, X)->Y, Z) = (A->B, X->Y, Z)`.
 
     c. Most interestingly, `(Y->A', Z) = (Y->(A->B,X),Z) = (Y->Z, B->A, Z)`. (?? What happened to X ??)
 
