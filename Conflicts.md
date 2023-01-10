@@ -1,7 +1,16 @@
+This is an outline of an idea of how `jj` could preserve some additional useful information about conflicts. It follows up on [a discussion on Discord](https://discord.com/channels/968932220549103686/969291218347524238/1061558563211853825). Eventually, most of this document might find a better home.
+
+Another discussion on a similar topic is #5.
+
+## Background
+
+Currently, `jj` models a conflict as a number of "adds" and a number of "removes". Each "add" or "remove" is a version of the file. It doesn't try very hard to preserve the order of "adds" and "removes". This document is an attempt to design a system for `jj` to preserve some aspect of this order that are useful.
+
+## Notation
 
 Let us use the notation `A'=(A->B,X)` to say that `A'` is the result of rebasing a revision `A` with parent `B` on top of `X`. This represents the idea that we are replaying the diff of `A` and `B` on top of `X`.
 
-We'll also use the notation `(C->D,A->B,X)` for `(C->D,(A->B,X)) = (C->D, A')`.
+Conflicts can be rebased on top of other conflicts. We'll use the notation `(C->D,A->B,X)` for `(C->D,(A->B,X)) = (C->D, A')`.
 
 ## Summary
 
