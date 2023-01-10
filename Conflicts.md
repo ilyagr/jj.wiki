@@ -1,3 +1,5 @@
+
+
 This is an outline of an idea of how `jj` could preserve some additional useful information about conflicts. It follows up on [a discussion on Discord](https://discord.com/channels/968932220549103686/969291218347524238/1061558563211853825). Eventually, most of this document might find a better home and this discussion might be left with an unfinished draft of it.
 
 Another discussion on a similar topic is #5.
@@ -107,3 +109,94 @@ Now, we finally get to the most interesting statement:
 (Y->(A->B,X), Z) =1b= (((Y->(A->B))->X), Z) =E= (((Y->X, X->Y, Y->(A->B), X), Z) =1b_and_C=
     =(((Y->X, (X->(A->B),X)), Z) =F_and_1b= (Y->X, B->A, Z)
 ```
+
+
+## Example
+
+### Change `A`
+
+```
+diff --git a/Conflicts.md b/Conflicts.md
+index 50af10eb81...c936bee9dc 100644
+--- a/Conflicts.md
++++ b/Conflicts.md
+@@ -8,8 +8,9 @@
+
+ ## Background
+
+-Currently, `jj` models a conflict as a number of "adds" and a number of
+-"removes". Each "add" or "remove" is a version of the file. It doesn't try very
++Currently, `jj` does some things.
++Each "add" or "remove" is a version of the file.
++It doesn't try very
+ hard to preserve the order of "adds" and "removes". This document is an attempt
+ to design a system for `jj` to preserve some aspect of this order that are
+ useful.
+```
+
+## Change `B`
+
+```
+diff --git a/Conflicts.md b/Conflicts.md
+index 50af10eb81...09ec75bc9c 100644
+--- a/Conflicts.md
++++ b/Conflicts.md
+@@ -8,10 +8,10 @@
+
+ ## Background
+
+-Currently, `jj` models a conflict as a number of "adds" and a number of
++Currently, `qq` models a conflict as a number of "adds" and a number of
+ "removes". Each "add" or "remove" is a version of the file. It doesn't try very
+ hard to preserve the order of "adds" and "removes". This document is an attempt
+-to design a system for `jj` to preserve some aspect of this order that are
++to design a system for `qq` to preserve some aspect of this order that are
+ useful.
+
+ ## Notation
+```
+
+## Both rebases
+
+```
+<<<<<<<
+%%%%%%%
+-Currently, `jj` models a conflict as a number of "adds" and a number of
++Currently, `qq` models a conflict as a number of "adds" and a number of
+ "removes". Each "add" or "remove" is a version of the file. It doesn't try very
++++++++
+Currently, `jj` does some things.
+Each "add" or "remove" is a version of the file.
+It doesn't try very
+>>>>>>>
+```
+
+### Resolution
+
+```
+diff --git a/Conflicts.md b/Conflicts.md
+index a70a8caa6d...483745d425 100644
+--- a/Conflicts.md
++++ b/Conflicts.md
+@@ -8,16 +8,9 @@
+
+ ## Background
+
+-<<<<<<<
+-%%%%%%%
+--Currently, `jj` models a conflict as a number of "adds" and a number of
+-+Currently, `qq` models a conflict as a number of "adds" and a number of
+- "removes". Each "add" or "remove" is a version of the file. It doesn't try very
+-+++++++
+-Currently, `jj` does some things.
++Currently, `qq` does some things.
+ Each "add" or "remove" is a version of the file.
+ It doesn't try very
+->>>>>>>
+ hard to preserve the order of "adds" and "removes". This document is an attempt
+ to design a system for `qq` to preserve some aspect of this order that are
+ useful.
+```
+
+[jj.wiki.tar.gz](https://github.com/ilyagr/jj/files/10378590/jj.wiki.tar.gz)
+
