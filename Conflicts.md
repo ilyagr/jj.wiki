@@ -12,6 +12,8 @@ Currently, `jj` models a conflict as a number of "adds" and a number of "removes
 
 Let us use the notation `A'=(A->B,X)` to say that `A'` is the result of rebasing a revision `A` with parent `B` on top of `X`. This represents the idea that we are replaying the diff of `A` and `B` on top of `X`.
 
+(I don't specify what "a revision" is. The word could mean a whole tree or a single line in a file without changing anything else in this document. It's easiest to think of a revision as a single file).
+
 Conflicts can be rebased on top of other conflicts. We'll use the notation `(C->D,A->B,X)` for `(C->D,(A->B,X)) = (C->D, A')`.
 
 ## Summary
@@ -28,7 +30,10 @@ Conflicts can be rebased on top of other conflicts. We'll use the notation `(C->
 
     c. Most interestingly, `(Y->A', Z) = (Y->(A->B,X),Z) = (Y->X, B->A, Z)`.
 
-**Aside:** These rules can be thought of as rules about arrows (diffs) rather than revision and sometimes look simpler this way. A revision `A` can be thought of as an arrow `A->0` where `0` is the empty revision or as an arrow `0->A` (whichever is more useful in context). In this language, 1b for example would look like `((A->B, X)->Y) = (A->B, X->Y)`. For concreteness and not to waste time on formalities, I don't do that.
+**Aside:** These rules can be thought of as rules about arrows (diffs) rather than revision. Sometimes they look simpler that way.
+For example, in this language, 1b for example would look like `((A->B, X)->Y) = (A->B, X->Y)`. 
+A revision `A` can be thought of as an arrow `A->0` where `0` is the empty revision or as an arrow `0->A` (whichever is more useful in context). 
+For concreteness and not to waste time on formalities, I don't do that much.
 
 **TODO:** Add a note about how this is likely a portion of Pijul's "patch theory".
 
