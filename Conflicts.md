@@ -92,7 +92,7 @@ It is quite likely that there is a more elegant equivalent set of axioms, but th
 
 ### Commutativity
 
-Commutativity is not necessary, but `jj` assumes it. Without it, reordering commits will result in a conflict at the end.
+Commutativity is not necessary, but `jj` assumes it. Without it, reordering commits will result in a conflict at the end: B->A,C->B,A would be different from C=C->B,B->A,A
 
 **Obsolete paragraph** I very much doubt that this is commutative. In other words, I think there are cases where we should consider `(A->B, C->D, X)` to be different from `(C->D, A->B, X)`, but I haven't quite made up my mind. Whether this is true or not, Pijul's theory should explain it since it cares very much about "commuting patches".
 
