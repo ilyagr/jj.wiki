@@ -1,8 +1,11 @@
+This is an outline of an idea of how `jj` could preserve some additional information about conflicts. We can think of a rebase as applying a diff of two revisions on top of a third revision. A conflict can then be thought of as a bunch of diffs and a revision we're trying to apply them to.
 
+TLDR of this document is that it is possible to meaningfully track and preserve the relationship between the two revisions that form a diff through any further operations that happen to the conflict.
 
-This is an outline of an idea of how `jj` could preserve some additional useful information about conflicts. It follows up on [a discussion on Discord](https://discord.com/channels/968932220549103686/969291218347524238/1061558563211853825). Eventually, most of this document might find a better home and this discussion might be left with an unfinished draft of it.
+I'm still looking for a good use-case where this algebra of conflicts is clearly useful. The one example I came up with (at the end) is not as clear an improvement as I thought it would be.
 
-Another discussion on a similar topic is #5.
+This follows up on [a discussion on Discord](https://discord.com/channels/968932220549103686/969291218347524238/1061558563211853825). 
+Another discussion on a similar topic is https://github.com/martinvonz/jj/discussions/5.
 
 ## Background
 
