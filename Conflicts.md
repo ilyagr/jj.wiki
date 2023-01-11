@@ -90,7 +90,7 @@ TODO: Explain why they should hold in terms of rebases. Most of them have to do 
 
 It is quite likely that there is a more elegant equivalent set of axioms, but this should do.
 
-### Commutativity
+#### Commutativity (aside)
 
 Commutativity in the sense of assuming that `(A->B, C->D, X) = (C->D, A->B, X)` would be an additional axiom. This document does not use it.
 
