@@ -122,7 +122,7 @@ Now, we finally get to the most interesting statement:
 **Statement 2c.** `(Y->(A->B,X),Z) = (Y->X, B->A, Z)`.
 
 ```
-(Y->(A->B,X), Z) =2b= (((Y->(A->B))->X), Z) =E= (((Y->X, X->Y, Y->(A->B), X), Z) =2b_and_C=
+(Y->(A->B,X), Z) =2b= (((Y->(A->B))->X), Z) =E= (((Y->X, X->Y, Y->(A->B), X), Z) =C_and_2b=
     =(((Y->X, (X->(A->B),X)), Z) =F_and_2b= (Y->X, B->A, Z)
 ```
 
