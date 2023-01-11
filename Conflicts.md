@@ -21,11 +21,11 @@ Conflicts can be rebased on top of other conflicts. We'll use the notation `(C->
 
 ## Summary
 
-1. Every conflict that can occur can be represented this way.
+**Statement 1.** Every conflict that can occur can be represented this way.
 
    In `jj`'s notation, the conflict `(C->D,A->B,X)` would have "adds" `C,A,X` and "removes" `D,B`. However, our notation keeps track of and preserves additional useful information.
 
-2. There is a useful algebra of rebasing such conflicts. Two of the following are propositions that follow from some axioms (discussed below):
+**Statement 2.** There is a useful algebra of rebasing such conflicts. Two of the following are propositions that follow from some axioms (discussed below):
 
     a. By definition, `(C->D, A') = (C->D,(A->B,X)) = (C->D,A->B,X)`.
 
@@ -60,7 +60,7 @@ See example at the end of the doc. What this theory suggests is close to what jj
 
 A way to state statement #1 more precisely is as follows:
 
-**Claim.** Every conflict (defined as the result of any sequence of rebases of above objects) can be represented this way, as a sequence `(A_1->B_1, ..., A_n -> B_n, X)` for some revisions **without conflicts** `A_i`, `B_i`, `X`.
+**Claim.** Every conflict (defined as the result of any sequence of rebases of above objects) can be represented as a sequence `(A_1->B_1, ..., A_n -> B_n, X)` for some revisions **without conflicts** `A_i`, `B_i`, `X`.
 
 This claim follows immediately from the algebra in statement #2 above (which we discuss in more detail below). (TODO: If needed, explain the "follows immediately")
 
