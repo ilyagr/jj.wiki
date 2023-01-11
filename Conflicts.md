@@ -96,6 +96,8 @@ Commutativity in the sense of assuming that `(A->B, C->D, X) = (C->D, A->B, X)` 
 
 However, `jj` does essentially assume commutativity. We probably want to continue doing so for the purposes of applications to `jj`. Without commutativity, reordering commits would result in a conflict at the end: `(B->A,C->B,A)` would be different from `C=(C->B,B->A,A)`.
 
+On the other hand, the fact that `jj` does not consider the tip of the reordered commits conflicted, while cute, has room for improvement: fixing the conflict in the middle commit inevitably creates a conflict at the tip. (TODO: draw a picture to clarify this).
+
 #### Propositions
 
 **Statement 2b.** Rebases are associative in the sense that `((A->B, X))->Y, Z) = (A->B, X->Y, Z)`.
