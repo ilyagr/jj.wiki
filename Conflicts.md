@@ -21,17 +21,17 @@ Conflicts can be rebased on top of other conflicts. We'll use the notation `(C->
 
 ## Summary
 
-**Statement 1.** Every conflict that can occur can be represented this way.
+**Statement 1.** Every conflict that can occur can be represented in the notation described above as a combination of unconflicted revisions.
 
    In `jj`'s notation, the conflict `(C->D,A->B,X)` would have "adds" `C,A,X` and "removes" `D,B`. However, our notation keeps track of and preserves additional useful information.
 
 **Statement 2.** There is a useful algebra of rebasing such conflicts. Two of the following are propositions that follow from some axioms (discussed below):
 
-    a. By definition, `(C->D, A') = (C->D,(A->B,X)) = (C->D,A->B,X)`.
+a. By definition, `(C->D, A') = (C->D,(A->B,X)) = (C->D,A->B,X)`.
 
-    b. Rebases are associative in the sense that `(A'->Y, Z) = ((A->B, X)->Y, Z) = (A->B, X->Y, Z)`.
+b. Rebases are associative in the sense that `(A'->Y, Z) = ((A->B, X)->Y, Z) = (A->B, X->Y, Z)`.
 
-    c. Most interestingly, `(Y->A', Z) = (Y->(A->B,X),Z) = (Y->X, B->A, Z)`.
+c. Most interestingly, `(Y->A', Z) = (Y->(A->B,X),Z) = (Y->X, B->A, Z)`.
 
 **Aside:** These rules can be thought of as rules about arrows (diffs) rather than revision. Sometimes they look simpler that way.
 For example, in this language, 2b for example would look like `((A->B, X)->Y) = (A->B, X->Y)`. 
