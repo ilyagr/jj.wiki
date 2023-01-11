@@ -48,7 +48,7 @@ This whole section is TODO. Thoughts?
 
 ### Diffs for conflict resolutions
 
-See example at the end of the doc.
+See example at the end of the doc. What this theory suggests is close to what jj does.
 
 ### Know which side to show as a diff for any conflict
 
