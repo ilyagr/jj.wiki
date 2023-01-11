@@ -92,9 +92,9 @@ It is quite likely that there is a more elegant equivalent set of axioms, but th
 
 ### Commutativity
 
-Commutativity in the sense of assuming that `(A->B, C->D,X) = (C->D, A->B ,X)` would be an additional axiom. This document does not use it.
+Commutativity in the sense of assuming that `(A->B, C->D, X) = (C->D, A->B, X)` would be an additional axiom. This document does not use it.
 
-However, `jj` does essentially assume commutativity and we probably want to continue doing so for the purposes of applications to `jj`. Without commutativity, reordering commits will result in a conflict at the end: `(B->A,C->B,A)` would be different from `C=(C->B,B->A,A)`.
+However, `jj` does essentially assume commutativity. We probably want to continue doing so for the purposes of applications to `jj`. Without commutativity, reordering commits will result in a conflict at the end: `(B->A,C->B,A)` would be different from `C=(C->B,B->A,A)`.
 
 #### Propositions
 
