@@ -1,1 +1,1 @@
-Welcome to the jj wiki!
+This wiki consists of my notes to myself. Hi self!
