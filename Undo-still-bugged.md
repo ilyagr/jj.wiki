@@ -6,3 +6,14 @@
 ```
 jj op restore 8bbd5
 ```
+
+[test_repo.tar.gz](https://github.com/ilyagr/jj/files/11131128/test_repo.tar.gz)
+
+```
+jj op restore 02a  #Does nothing
+jj rebase -s a -d @--
+jj git push
+then restore to before rebase
+```
+
+[test_repo_after.tar.gz](https://github.com/ilyagr/jj/files/11131129/test_repo_after.tar.gz)
