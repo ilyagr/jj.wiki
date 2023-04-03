@@ -12,6 +12,7 @@ jj op restore 8bbd5
 ```
 jj op restore 02a  #Does nothing
 jj rebase -s a -d @--
+# May need to fix the path to source repo in .git/config
 jj git push
 then restore to before rebase
 ```
