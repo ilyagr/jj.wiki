@@ -19,6 +19,10 @@ Let us use the notation `A'=(A->B,X)` to say that `A'` is the result of rebasing
 
 Conflicts can be rebased on top of other conflicts. We'll use the notation `(C->D,A->B,X)` for `(C->D,(A->B,X)) = (C->D, A')`.
 
+### 2024 update
+
+We now usually ignore order and use the notation `C-D+A-B+X` for `(C->D,A->B,X)`. See also <https://github.com/martinvonz/jj/blob/main/docs/technical/conflicts.md >.
+
 ## Summary
 
 **Statement 1.** Every conflict that can occur can be represented in the notation described above as a combination of unconflicted revisions.
@@ -38,7 +42,6 @@ For example, in this language, 2b for example would look like `((A->B, X)->Y) = 
 A revision `A` can be thought of as an arrow `A->0` where `0` is the empty revision or as an arrow `0->A` (whichever is more useful in context). 
 For concreteness and not to waste time on formalities, I don't do that much.
 
-**TODO:** Add a note about how this is likely a portion of Pijul's "patch theory".
 
 ## How is this useful?
 
